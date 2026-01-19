@@ -17,7 +17,7 @@ public class EstimateOrderService {
     public static final long SHIPPING_FEE_CENT = 80_00L;
     private final ProductRepository productRepository;
 
-    public long execute(Input input) {
+    public Money execute(Input input) {
         List<Long> productIds = input.items()
                 .stream()
                 .map(InputItem::productId)
@@ -44,10 +44,10 @@ public class EstimateOrderService {
         }
 
         if (!discountedTotal.reaches(Money.ofCent(1000_00L))) {
-            return discountedTotal.add(Money.ofCent(SHIPPING_FEE_CENT)).cent();
+            return discountedTotal.add(Money.ofCent(SHIPPING_FEE_CENT));
         }
 
-        return discountedTotal.cent();
+        return discountedTotal;
     }
 
     private Product getProduct(List<Product> products, Long productId) {
