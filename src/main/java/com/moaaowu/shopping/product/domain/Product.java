@@ -1,5 +1,6 @@
-package com.moaaowu.shopping.product;
+package com.moaaowu.shopping.product.domain;
 
+import com.moaaowu.shopping.order.domain.Money;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
@@ -9,17 +10,17 @@ import lombok.Setter;
 public class Product {
     private Long id;
     private String name;
-    private long priceCent;
+    private Money price;
 
     public static Product create(long id, String name, long priceCent) {
         if (id == 0 || name == null || priceCent == 0) {
             throw new IllegalArgumentException("Invalid product: id=" + id + ", name=" + name + ", priceCent=" + priceCent);
         }
-        
+
         Product product = new Product();
         product.setId(id);
         product.setName(name);
-        product.setPriceCent(priceCent);
+        product.setPrice(Money.ofCent(priceCent));
         return product;
     }
 
@@ -27,7 +28,7 @@ public class Product {
         Product product = new Product();
         product.setId(id);
         product.setName(name);
-        product.setPriceCent(priceCent);
+        product.setPrice(Money.ofCent(priceCent));
         return product;
     }
 }

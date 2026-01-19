@@ -2,7 +2,7 @@ package com.moaaowu.shopping.product.adapter;
 
 import com.moaaowu.shopping.infrastructure.querydsl.ProductTable;
 import com.moaaowu.shopping.infrastructure.querydsl.QProduct;
-import com.moaaowu.shopping.product.Product;
+import com.moaaowu.shopping.product.domain.Product;
 import com.querydsl.sql.SQLQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -21,7 +21,7 @@ public class ProductRepositoryImpl implements ProductRepository {
         ProductTable dto = new ProductTable();
         dto.setId(product.getId());
         dto.setName(product.getName());
-        dto.setPriceCent(product.getPriceCent());
+        dto.setPriceCent(product.getPrice().cent());
 
         queryFactory.insert(QProduct.product)
                 .populate(dto)

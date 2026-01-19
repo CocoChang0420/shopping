@@ -1,8 +1,8 @@
 package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.common.EntityNotFoundException;
-import com.moaaowu.shopping.product.Product;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
+import com.moaaowu.shopping.product.domain.Product;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +23,7 @@ public class EstimateOrderService {
         List<Product> products = productRepository.findByIds(productIds);
 
         long totalCent = input.items().stream()
-                .mapToLong(i -> getProduct(products, i.productId()).getPriceCent() * i.quantity())
+                .mapToLong(i -> getProduct(products, i.productId()).getPrice().cent() * i.quantity())
                 .sum();
 
         long discountedTotal = totalCent;

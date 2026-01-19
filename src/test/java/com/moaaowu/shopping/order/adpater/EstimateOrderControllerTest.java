@@ -1,8 +1,8 @@
 package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.ShoppingApplicationTestBase;
-import com.moaaowu.shopping.product.Product;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
+import com.moaaowu.shopping.product.domain.Product;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

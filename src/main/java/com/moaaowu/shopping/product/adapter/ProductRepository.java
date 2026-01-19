@@ -1,6 +1,6 @@
 package com.moaaowu.shopping.product.adapter;
 
-import com.moaaowu.shopping.product.Product;
+import com.moaaowu.shopping.product.domain.Product;
 
 import java.util.List;
 
