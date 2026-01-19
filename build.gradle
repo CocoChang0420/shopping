@@ -26,6 +26,11 @@ dependencies {
     implementation 'org.flywaydb:flyway-core'
     implementation 'org.flywaydb:flyway-mysql'
 
+    // QueryDSL SQL
+    implementation 'com.querydsl:querydsl-sql:5.1.0'
+    implementation 'com.querydsl:querydsl-sql-spring:5.1.0'
+    annotationProcessor 'com.querydsl:querydsl-apt:5.1.0'
+
     // MySQL Driver
     runtimeOnly 'com.mysql:mysql-connector-j'
 
@@ -39,3 +44,55 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// QueryDSL SQL code generation configuration
+configurations {
+    querydsl
+}
+
+dependencies {
+    querydsl 'com.querydsl:querydsl-sql-codegen:5.1.0'
+    querydsl 'com.mysql:mysql-connector-j'
+}
+
+// 定義生成的 Q 類的輸出目錄
+def querydslSrcDir = 'src/main/generated'
+
+sourceSets {
+    main {
+        java {
+            srcDirs += querydslSrcDir
+        }
+    }
+}
+
+// 清理生成的代碼
+task cleanQuerydsl(type: Delete) {
+    delete file(querydslSrcDir)
+}
+
+clean.dependsOn cleanQuerydsl
+
+// 從資料庫生成 QueryDSL Q 類的 Task
+task generateQuerydsl(type: JavaExec) {
+    group = 'querydsl'
+    description = '從資料庫生成 QueryDSL Q 類'
+
+    mainClass = 'com.querydsl.sql.codegen.MetaDataExporter'
+    classpath = configurations.querydsl
+
+    doFirst {
+        file(querydslSrcDir).mkdirs()
+
+        args = [
+            'com.mysql.cj.jdbc.Driver',                           // JDBC Driver
+            'jdbc:mysql://localhost:3306/shopping?useSSL=false',  // JDBC URL
+            'root',                                                // Username
+            'password',                                            // Password
+            'com.moaaowu.shopping.infrastructure.persistence',    // 目標套件
+            querydslSrcDir                                         // 輸出目錄
+        ]
+    }
+}
+
+compileJava.dependsOn generateQuerydsl
