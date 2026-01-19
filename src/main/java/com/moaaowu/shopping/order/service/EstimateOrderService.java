@@ -1,9 +1,9 @@
 package com.moaaowu.shopping.order.service;
 
 import com.moaaowu.shopping.common.EntityNotFoundException;
+import com.moaaowu.shopping.order.domain.CartItem;
 import com.moaaowu.shopping.order.domain.Money;
-import com.moaaowu.shopping.order.domain.OrderDraft;
-import com.moaaowu.shopping.order.domain.OrderItem;
+import com.moaaowu.shopping.order.domain.ShoppingCart;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
 import com.moaaowu.shopping.product.domain.Product;
 import lombok.RequiredArgsConstructor;
@@ -26,25 +26,23 @@ public class EstimateOrderService {
                 .stream()
                 .collect(Collectors.toMap(Product::getId, Function.identity()));
 
-        List<OrderItem> orderItems = input.items().stream()
+        List<CartItem> cartItems = input.items().stream()
                 .map(item -> {
                     Product product = requireProduct(products, item.productId());
-                    return OrderItem.create(product.getPrice(), item.quantity());
+                    return CartItem.create(product.getPrice(), item.quantity());
                 })
                 .toList();
 
-        OrderDraft orderDraft = OrderDraft.create(orderItems);
-        Money totalCent = orderDraft.calculateTotal();
-        Money discountedTotal1 = totalCent;
+        ShoppingCart shoppingCart = ShoppingCart.create(cartItems);
+        Money totalCent = shoppingCart.total();
+        Money discountedTotal = totalCent;
         if (totalCent.reaches(Money.ofCent(2000_00L))) {
-            discountedTotal1 = totalCent.applyPercentage(80);
+            discountedTotal = totalCent.applyPercentage(80);
         } else if (totalCent.reaches(Money.ofCent(1000_00L))) {
-            discountedTotal1 = totalCent.applyPercentage(90);
+            discountedTotal = totalCent.applyPercentage(90);
         }
 
-        Money discountedTotal = discountedTotal1;
-
-        if (!discountedTotal.reaches(Money.ofCent(1000_00L)) && orderDraft.getItemCount() < 3) {
+        if (!discountedTotal.reaches(Money.ofCent(1000_00L)) && shoppingCart.getItemCount() < 3) {
             return discountedTotal.add(Money.ofCent(SHIPPING_FEE_CENT));
         }
 
