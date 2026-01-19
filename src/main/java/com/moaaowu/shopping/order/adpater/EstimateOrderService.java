@@ -26,7 +26,7 @@ public class EstimateOrderService {
                 .sum();
 
         if (totalCent >= 1000_00L) {
-            return (long) (totalCent * 0.9);
+            return totalCent * 9 / 10;
         }
 
         return totalCent;
