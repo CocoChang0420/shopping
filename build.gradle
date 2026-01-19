@@ -60,6 +60,7 @@ configurations {
 
 dependencies {
     querydsl 'com.querydsl:querydsl-sql-codegen:5.1.0'
+    querydsl 'com.querydsl:querydsl-codegen:5.1.0'
     querydsl 'com.mysql:mysql-connector-j'
 }
 
@@ -82,24 +83,82 @@ task cleanQuerydsl(type: Delete) {
 clean.dependsOn cleanQuerydsl
 
 // 從資料庫生成 QueryDSL Q 類的 Task
-task generateQuerydsl(type: JavaExec) {
+tasks.register('generateQuerydsl') {
     group = 'querydsl'
     description = '從資料庫生成 QueryDSL Q 類'
 
-    mainClass = 'com.querydsl.sql.codegen.MetaDataExporter'
-    classpath = configurations.querydsl
-
-    doFirst {
+    doLast {
         file(querydslSrcDir).mkdirs()
 
-        args = [
-                'com.mysql.cj.jdbc.Driver',                           // JDBC Driver
-                'jdbc:mysql://localhost:3306/shopping?useSSL=false',  // JDBC URL
-                'root',                                                // Username
-                'root',                                                // Password
-                'com.moaaowu.shopping.infrastructure.persistence',    // 目標套件
-                querydslSrcDir                                         // 輸出目錄
-        ]
+        def jdbcUrl = 'jdbc:mysql://localhost:3306/shopping?useSSL=false'
+        def username = 'root'
+        def password = 'root'
+        def targetPackage = 'com.moaaowu.shopping.infrastructure.persistence'
+
+        println "Generating QueryDSL classes..."
+        println "JDBC URL: ${jdbcUrl}"
+        println "Target Package: ${targetPackage}"
+        println "Output Directory: ${querydslSrcDir}"
+
+        // Load classes from querydsl configuration
+        def urls = configurations.querydsl.files.collect { it.toURI().toURL() } as URL[]
+        def loader = new URLClassLoader(urls, this.class.classLoader)
+
+        // Set context classloader so DriverManager can find the driver
+        def oldLoader = Thread.currentThread().getContextClassLoader()
+        Thread.currentThread().setContextClassLoader(loader)
+
+        try {
+            def exporterClass = loader.loadClass('com.querydsl.sql.codegen.MetaDataExporter')
+            def exporter = exporterClass.getDeclaredConstructor().newInstance()
+
+            // Set properties
+            exporter.setPackageName(targetPackage)
+            exporter.setTargetFolder(file(querydslSrcDir))
+            exporter.setSchemaPattern(null)            // MySQL 不使用 schema
+            exporter.setCatalogPattern('shopping')     // MySQL 用 catalog 表示資料庫
+            exporter.setTableNamePattern('%')          // 所有表
+            exporter.setExportTables(true)             // 匯出表
+            exporter.setExportViews(false)             // 不匯出視圖
+            exporter.setExportPrimaryKeys(true)        // 匯出主鍵
+            exporter.setExportForeignKeys(true)        // 匯出外鍵
+            exporter.setNamePrefix('Q')                // Q 類別前綴
+            exporter.setBeanPrefix('')                 // Bean 類別前綴（空字串）
+            exporter.setBeanSuffix('Table')            // Bean 類別後綴
+
+            // 配置 Bean 序列化器
+            def beanSerializerClass = loader.loadClass('com.querydsl.codegen.BeanSerializer')
+            def beanSerializer = beanSerializerClass.getDeclaredConstructor().newInstance()
+            beanSerializer.setAddToString(true)        // 添加 toString 方法
+            beanSerializer.setAddFullConstructor(true) // 添加全參數建構子
+            exporter.setBeanSerializer(beanSerializer)
+
+            // Load driver and get connection
+            def driverClass = loader.loadClass('com.mysql.cj.jdbc.Driver')
+            def driver = driverClass.getDeclaredConstructor().newInstance()
+
+            def props = new Properties()
+            props.setProperty('user', username)
+            props.setProperty('password', password)
+            def connection = driver.connect(jdbcUrl, props)
+
+            try {
+                // 先列出資料庫中的所有表
+                def metadata = connection.getMetaData()
+                def tables = metadata.getTables('shopping', null, '%', ['TABLE'] as String[])
+                println "Tables found in shopping database:"
+                while (tables.next()) {
+                    println "  - ${tables.getString('TABLE_NAME')} (schema: ${tables.getString('TABLE_SCHEM')})"
+                }
+
+                exporter.export(metadata)
+                println "QueryDSL classes generated successfully!"
+            } finally {
+                connection.close()
+            }
+        } finally {
+            Thread.currentThread().setContextClassLoader(oldLoader)
+        }
     }
 }
 
