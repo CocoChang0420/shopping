@@ -11,6 +11,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import java.util.List;
 
+import static com.moaaowu.shopping.order.adpater.EstimateOrderController.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
@@ -18,32 +19,46 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
 
     @Autowired
     private ProductRepository productRepository;
+    private Response actualResponse;
 
     @Test
     @SneakyThrows
     void ok() {
-        Product product = Product.create(1L, "Apple", 10_00L);
-        productRepository.save(product);
+        given_product(Product.create(1L, "Apple", 10_00L));
 
-        EstimateOrderController.Item item = new EstimateOrderController.Item(1L, 10);
-        EstimateOrderController.Request request = new EstimateOrderController.Request(List.of(item));
+        when_execute(request(item(1L, 10)));
 
-        EstimateOrderController.Response response = when_execute(request);
-
-        EstimateOrderController.Response expected = new EstimateOrderController.Response(100);
-        assertThat(response).isEqualTo(expected);
+        then_response_should_be(100);
     }
 
+    private void given_product(Product... products) {
+        for (Product product : products) {
+            productRepository.save(product);
+        }
+    }
 
     @SneakyThrows
-    private EstimateOrderController.Response when_execute(EstimateOrderController.Request request) {
+    private void when_execute(Request request) {
         ResultActions resultActions = mockMvc.perform(
                 post("/orders/estimate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request))
         );
 
-        return parseResponse(resultActions, EstimateOrderController.Response.class);
+        actualResponse = parseResponse(resultActions, Response.class);
+    }
+
+    private static Request request(Item... items) {
+        return new Request(List.of(items));
+    }
+
+    private static Item item(long productId, int quantity) {
+        return new Item(productId, quantity);
+    }
+
+    private void then_response_should_be(long totalCost) {
+        Response expected = new Response(totalCost);
+        assertThat(actualResponse).isEqualTo(expected);
     }
 
 }
