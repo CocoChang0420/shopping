@@ -2,7 +2,6 @@ package com.moaaowu.shopping.order.domain.discount;
 
 import com.moaaowu.shopping.common.domain.Money;
 
-@Component
 public class Over1000DiscountStrategy implements DiscountStrategy {
     @Override
     public Money apply(Money originalPrice) {
