@@ -27,6 +27,9 @@ dependencies {
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
+    // Hutool
+    implementation 'cn.hutool:hutool-all:5.8.34'
+
     // Flyway for database migration
     implementation 'org.flywaydb:flyway-core'
     implementation 'org.flywaydb:flyway-mysql'
