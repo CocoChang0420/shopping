@@ -21,9 +21,15 @@ public class EstimateOrderService {
 
         List<Product> products = productRepository.findByIds(productIds);
 
-        return input.items().stream()
+        long sum = input.items().stream()
                 .mapToLong(i -> getProduct(products, i.productId()).getPriceCent() * i.quantity())
                 .sum();
+
+        if (sum >= 1000) {
+            return ((long) (sum * 0.9));
+        }
+
+        return sum;
     }
 
     private Product getProduct(List<Product> products, Long productId) {
@@ -37,7 +43,6 @@ public class EstimateOrderService {
     }
 
     public record InputItem(Long productId, Integer quantity) {
-
     }
 
 }
