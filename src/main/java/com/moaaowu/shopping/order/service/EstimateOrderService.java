@@ -18,19 +18,18 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class EstimateOrderService {
-    private static final long SHIPPING_FEE_CENT = 80_00L;
-    private static final Money FREE_SHIPPING_THRESHOLD = Money.ofCent(1000_00L);
-    private static final int FREE_SHIPPING_ITEM_COUNT = 3;
+
 
     private final ProductRepository productRepository;
     private final DiscountCalculator discountCalculator;
+    private final ShippingFeeCalculator shippingFeeCalculator;
 
     public Money execute(Input input) {
         ShoppingCart shoppingCart = toShoppingCart(input);
 
         Money discountedTotal = discountCalculator.calculate(shoppingCart);
 
-        Money shippingFee = calculateShippingFee(discountedTotal, shoppingCart);
+        Money shippingFee = shippingFeeCalculator.calculate(discountedTotal, shoppingCart);
 
         return discountedTotal.add(shippingFee);
     }
@@ -50,18 +49,14 @@ public class EstimateOrderService {
         return ShoppingCart.create(cartItems);
     }
 
-    private Money calculateShippingFee(Money discountedTotal, ShoppingCart shoppingCart) {
-        if (discountedTotal.reaches(FREE_SHIPPING_THRESHOLD) ||
-                shoppingCart.getItemCount() >= FREE_SHIPPING_ITEM_COUNT) {
-            return Money.zero();
-        }
-
-        return Money.ofCent(SHIPPING_FEE_CENT);
-    }
-
     private Product requireProduct(Map<Long, Product> products, Long productId) {
         return Optional.ofNullable(products.get(productId))
                 .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
+    }
+
+    private Money calculateShippingFee(Money discountedTotal, ShoppingCart shoppingCart) {
+
+        return shippingFeeCalculator.calculate(discountedTotal, shoppingCart);
     }
 
     public record Input(List<InputItem> items) {
