@@ -54,11 +54,6 @@ public class EstimateOrderService {
                 .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
     }
 
-    private Money calculateShippingFee(Money discountedTotal, ShoppingCart shoppingCart) {
-
-        return shippingFeeCalculator.calculate(discountedTotal, shoppingCart);
-    }
-
     public record Input(List<InputItem> items) {
         private List<Long> getProductIds() {
             return this.items()
