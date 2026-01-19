@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.order.adpater;
+package com.moaaowu.shopping.order.service;
 
 import com.moaaowu.shopping.common.EntityNotFoundException;
 import com.moaaowu.shopping.order.domain.Money;

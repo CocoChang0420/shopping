@@ -1,6 +1,7 @@
 package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.ShoppingApplicationTestBase;
+import com.moaaowu.shopping.order.service.EstimateOrderService;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
 import com.moaaowu.shopping.product.domain.Product;
 import lombok.SneakyThrows;
