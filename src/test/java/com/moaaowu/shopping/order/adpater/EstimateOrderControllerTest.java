@@ -77,9 +77,9 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
 
     @Test
     void ok_when_cost_over_1000_should_discount_10_percent() {
-        given_product(Product.create(1L, "Apple", 10_00L));
+        given_product(Product.create(1L, "Apple", 1000_00L));
 
-        when_execute(request(item(1L, 100)));
+        when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
         then_response_should_be(900);
