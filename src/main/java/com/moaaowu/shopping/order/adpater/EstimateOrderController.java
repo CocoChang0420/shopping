@@ -1,7 +1,6 @@
 package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.common.ApiResponse;
-import com.moaaowu.shopping.common.EntityNotFoundException;
 import com.moaaowu.shopping.order.domain.Money;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,14 +19,7 @@ public class EstimateOrderController {
     @PostMapping("/orders/estimate")
     public ResponseEntity<ApiResponse<Response>> estimateOrderCost(@RequestBody Request request) {
 
-        Money total;
-        try {
-            total = estimateOrderService.execute(request.toInput());
-        } catch (EntityNotFoundException e) {
-            return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
-                    .body(ApiResponse.error(e.getMessage()));
-        }
+        Money total = estimateOrderService.execute(request.toInput());
 
         return ResponseEntity
                 .status(HttpStatus.OK)
