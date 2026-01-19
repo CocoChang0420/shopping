@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -51,8 +50,11 @@ public class EstimateOrderService {
     }
 
     private Product requireProduct(Map<Long, Product> products, Long productId) {
-        return Optional.ofNullable(products.get(productId))
-                .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
+        Product product = products.get(productId);
+        if (product == null) {
+            throw new EntityNotFoundException("Product not found: " + productId);
+        }
+        return product;
     }
 
     public record Input(List<InputItem> items) {
