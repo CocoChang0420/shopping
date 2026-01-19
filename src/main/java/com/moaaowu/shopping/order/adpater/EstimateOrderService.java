@@ -11,6 +11,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class EstimateOrderService {
+    public static final long SHIPPING_FEE_CENT = 80_00L;
     private final ProductRepository productRepository;
 
     public long execute(Input input) {
@@ -26,14 +27,14 @@ public class EstimateOrderService {
                 .sum();
 
         if (totalCent >= 2000_00L) {
-            return totalCent * 8 / 10;
+            return totalCent * 8 / 10 + SHIPPING_FEE_CENT;
         }
 
         if (totalCent >= 1000_00L) {
-            return totalCent * 9 / 10;
+            return totalCent * 9 / 10 + SHIPPING_FEE_CENT;
         }
 
-        return totalCent;
+        return totalCent + SHIPPING_FEE_CENT;
     }
 
     private Product getProduct(List<Product> products, Long productId) {

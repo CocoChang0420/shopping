@@ -18,13 +18,14 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
 
+    private final long SHIPPING_FEE = EstimateOrderService.SHIPPING_FEE_CENT / 100L;
     @Autowired
     private ProductRepository productRepository;
     private ResultActions resultActions;
 
     @Test
     @SneakyThrows
-    void ok_when_no_discount() {
+    void ok_when_no_discount_should_return_total_cost_plus_shipping_fee() {
         given_product(Product.create(1L, "Apple", 10_00L),
                       Product.create(2L, "Banana", 20_00L));
 
@@ -32,7 +33,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
                              item(2L, 5)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(200);
+        then_response_should_be(200 + SHIPPING_FEE);
     }
 
     private void given_product(Product... products) {
@@ -82,7 +83,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(900);
+        then_response_should_be(900 + SHIPPING_FEE);
     }
 
     @Test
@@ -92,7 +93,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(900);
+        then_response_should_be(900 + SHIPPING_FEE);
     }
 
     @Test
@@ -102,6 +103,6 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(1600);
+        then_response_should_be(1600 + SHIPPING_FEE);
     }
 }
