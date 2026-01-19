@@ -29,7 +29,11 @@ public record Money(long cent) {
         if (percent < 0 || percent > 100) {
             throw new IllegalArgumentException("percent must be between 0 and 100");
         }
-        
+
         return new Money(this.cent * percent / 100);
+    }
+
+    public boolean reaches(Money other) {
+        return this.cent >= other.cent;
     }
 }

@@ -37,13 +37,13 @@ public class EstimateOrderService {
         Money totalCent = orderDraft.calculateTotal();
 
         Money discountedTotal = totalCent;
-        if (totalCent.cent() >= 2000_00L) {
+        if (totalCent.reaches(Money.ofCent(2000_00L))) {
             discountedTotal = totalCent.applyPercentage(80);
-        } else if (totalCent.cent() >= 1000_00L) {
+        } else if (totalCent.reaches(Money.ofCent(1000_00L))) {
             discountedTotal = totalCent.applyPercentage(90);
         }
 
-        if (discountedTotal.cent() < 1000_00L) {
+        if (!discountedTotal.reaches(Money.ofCent(1000_00L))) {
             return discountedTotal.add(Money.ofCent(SHIPPING_FEE_CENT)).cent();
         }
 
