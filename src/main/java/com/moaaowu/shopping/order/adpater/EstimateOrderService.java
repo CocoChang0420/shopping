@@ -39,10 +39,7 @@ public class EstimateOrderService {
         long discountedTotal = totalCent.cent();
         if (totalCent.cent() >= 2000_00L) {
             discountedTotal = totalCent.cent() * 8 / 10;
-            return discountedTotal + SHIPPING_FEE_CENT;
-        }
-
-        if (totalCent.cent() >= 1000_00L) {
+        } else if (totalCent.cent() >= 1000_00L) {
             discountedTotal = totalCent.cent() * 9 / 10;
         }
 

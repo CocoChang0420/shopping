@@ -103,7 +103,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(1600 + SHIPPING_FEE);
+        then_response_should_be(1600);
     }
 
     @Test
