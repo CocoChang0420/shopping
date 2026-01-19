@@ -2,7 +2,6 @@ package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.common.EntityNotFoundException;
 import com.moaaowu.shopping.order.domain.Money;
-import com.moaaowu.shopping.order.domain.OrderDraft;
 import com.moaaowu.shopping.order.domain.OrderItem;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
 import com.moaaowu.shopping.product.domain.Product;
@@ -10,6 +9,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -18,23 +21,20 @@ public class EstimateOrderService {
     private final ProductRepository productRepository;
 
     public Money execute(Input input) {
-        List<Long> productIds = input.items()
+        Map<Long, Product> products = productRepository.findByIds(input.getProductIds())
                 .stream()
-                .map(InputItem::productId)
-                .toList();
-
-        List<Product> products = productRepository.findByIds(productIds);
+                .collect(Collectors.toMap(Product::getId, Function.identity()));
 
         List<OrderItem> orderItems = input.items().stream()
                 .map(item -> {
-                    Product product = getProduct(products, item.productId);
-                    return OrderItem.create(product.getPrice(), item.quantity);
+                    Product product = requireProduct(products, item.productId());
+                    return OrderItem.create(product.getPrice(), item.quantity());
                 })
                 .toList();
 
-        OrderDraft orderDraft = OrderDraft.create(orderItems);
-
-        Money totalCent = orderDraft.calculateTotal();
+        Money totalCent = orderItems.stream()
+                .map(OrderItem::subTotal)
+                .reduce(Money.zero(), Money::add);
 
         Money discountedTotal = totalCent;
         if (totalCent.reaches(Money.ofCent(2000_00L))) {
@@ -50,14 +50,19 @@ public class EstimateOrderService {
         return discountedTotal;
     }
 
-    private Product getProduct(List<Product> products, Long productId) {
-        return products.stream()
-                .filter(p -> p.getId().equals(productId))
-                .findFirst()
+    private Product requireProduct(Map<Long, Product> products, Long productId) {
+        return Optional.ofNullable(products.get(productId))
                 .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
     }
 
     public record Input(List<InputItem> items) {
+        private List<Long> getProductIds() {
+            return this.items()
+                    .stream()
+                    .map(InputItem::productId)
+                    .distinct()
+                    .toList();
+        }
     }
 
     public record InputItem(Long productId, Integer quantity) {
