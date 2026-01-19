@@ -65,19 +65,11 @@ dependencies {
 }
 
 // 定義生成的 Q 類的輸出目錄
-def querydslSrcDir = 'src/main/generated'
-
-sourceSets {
-    main {
-        java {
-            srcDirs += querydslSrcDir
-        }
-    }
-}
+def querydslSrcDir = 'src/main/java'
 
 // 清理生成的代碼
 task cleanQuerydsl(type: Delete) {
-    delete file(querydslSrcDir)
+    delete fileTree('src/main/java/com/moaaowu/shopping/infrastructure/querydsl')
 }
 
 clean.dependsOn cleanQuerydsl
@@ -93,7 +85,7 @@ tasks.register('generateQuerydsl') {
         def jdbcUrl = 'jdbc:mysql://localhost:3306/shopping?useSSL=false'
         def username = 'root'
         def password = 'root'
-        def targetPackage = 'com.moaaowu.shopping.infrastructure.persistence'
+        def targetPackage = 'com.moaaowu.shopping.infrastructure.querydsl'
 
         println "Generating QueryDSL classes..."
         println "JDBC URL: ${jdbcUrl}"

@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.infrastructure.persistence;
+package com.moaaowu.shopping.infrastructure.querydsl;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
@@ -20,7 +20,7 @@ import java.sql.Types;
 @Generated("com.querydsl.sql.codegen.MetaDataSerializer")
 public class QFlywaySchemaHistory extends com.querydsl.sql.RelationalPathBase<FlywaySchemaHistoryTable> {
 
-    private static final long serialVersionUID = 1891685211;
+    private static final long serialVersionUID = -334956933;
 
     public static final QFlywaySchemaHistory flywaySchemaHistory = new QFlywaySchemaHistory("flyway_schema_history");
 

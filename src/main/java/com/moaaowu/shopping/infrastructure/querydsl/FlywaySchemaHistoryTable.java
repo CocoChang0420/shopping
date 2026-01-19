@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.infrastructure.persistence;
+package com.moaaowu.shopping.infrastructure.querydsl;
 
 import javax.annotation.processing.Generated;
 

@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.infrastructure.persistence;
+package com.moaaowu.shopping.infrastructure.querydsl;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
@@ -20,7 +20,7 @@ import java.sql.Types;
 @Generated("com.querydsl.sql.codegen.MetaDataSerializer")
 public class QProduct extends com.querydsl.sql.RelationalPathBase<ProductTable> {
 
-    private static final long serialVersionUID = 573161187;
+    private static final long serialVersionUID = 120951299;
 
     public static final QProduct product = new QProduct("product");
 
