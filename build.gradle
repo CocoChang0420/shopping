@@ -88,7 +88,7 @@ task generateQuerydsl(type: JavaExec) {
             'com.mysql.cj.jdbc.Driver',                           // JDBC Driver
             'jdbc:mysql://localhost:3306/shopping?useSSL=false',  // JDBC URL
             'root',                                                // Username
-            'password',                                            // Password
+            'root',                                                // Password
             'com.moaaowu.shopping.infrastructure.persistence',    // 目標套件
             querydslSrcDir                                         // 輸出目錄
         ]
