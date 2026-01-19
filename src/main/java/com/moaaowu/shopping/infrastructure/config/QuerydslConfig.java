@@ -10,9 +10,6 @@ import org.springframework.context.annotation.Configuration;
 
 import javax.sql.DataSource;
 
-/**
- * QueryDSL SQL 配置類
- */
 @Configuration
 public class QuerydslConfig {
 
@@ -27,12 +24,12 @@ public class QuerydslConfig {
     public SpringConnectionProvider connectionProvider(DataSource dataSource) {
         return new SpringConnectionProvider(dataSource);
     }
-    
+
     @Bean
-    public SQLQueryFactory queryFactory(DataSource dataSource, SQLTemplates sqlTemplates) {
+    public SQLQueryFactory queryFactory(SQLTemplates sqlTemplates, SpringConnectionProvider connectionProvider) {
         com.querydsl.sql.Configuration configuration = new com.querydsl.sql.Configuration(sqlTemplates);
         configuration.setExceptionTranslator(new SpringExceptionTranslator());
 
-        return new SQLQueryFactory(configuration, dataSource);
+        return new SQLQueryFactory(configuration, connectionProvider);
     }
 }
