@@ -25,6 +25,10 @@ public class EstimateOrderService {
                 .mapToLong(i -> getProduct(products, i.productId()).getPriceCent() * i.quantity())
                 .sum();
 
+        if (totalCent >= 2000_00L) {
+            return totalCent * 8 / 10;
+        }
+
         if (totalCent >= 1000_00L) {
             return totalCent * 9 / 10;
         }

@@ -94,4 +94,14 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         then_http_status_should_be(HttpStatus.OK);
         then_response_should_be(900);
     }
+
+    @Test
+    void ok_when_cost_over_2000_should_discount_20_percent() {
+        given_product(Product.create(1L, "Apple", 2000_00L));
+
+        when_execute(request(item(1L, 1)));
+
+        then_http_status_should_be(HttpStatus.OK);
+        then_response_should_be(1600);
+    }
 }
