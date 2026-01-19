@@ -6,6 +6,7 @@ import com.moaaowu.shopping.product.adapter.ProductRepository;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -19,7 +20,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
 
     @Autowired
     private ProductRepository productRepository;
-    private Response actualResponse;
+    private ResultActions resultActions;
 
     @Test
     @SneakyThrows
@@ -30,6 +31,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 10),
                              item(2L, 5)));
 
+        then_http_status_should_be(HttpStatus.OK);
         then_response_should_be(200);
     }
 
@@ -41,13 +43,11 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
 
     @SneakyThrows
     private void when_execute(Request request) {
-        ResultActions resultActions = mockMvc.perform(
+        resultActions = mockMvc.perform(
                 post("/orders/estimate")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request))
         );
-
-        actualResponse = parseResponse(resultActions, Response.class);
     }
 
     private static Request request(Item... items) {
@@ -58,9 +58,20 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         return new Item(productId, quantity);
     }
 
+    private void then_http_status_should_be(HttpStatus httpStatus) {
+        then_status_should_be(resultActions, httpStatus);
+    }
+
     private void then_response_should_be(long totalCost) {
+        Response actualResponse = parseResponse(resultActions, Response.class);
         Response expected = new Response(totalCost);
         assertThat(actualResponse).isEqualTo(expected);
     }
 
+    @Test
+    void product_not_found() {
+        when_execute(request(item(999L, 1)));
+
+        then_http_status_should_be(HttpStatus.NOT_FOUND);
+    }
 }

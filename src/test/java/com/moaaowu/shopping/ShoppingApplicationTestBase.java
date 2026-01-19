@@ -6,8 +6,11 @@ import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc
@@ -23,5 +26,11 @@ public abstract class ShoppingApplicationTestBase {
     protected <T> T parseResponse(ResultActions resultActions, Class<T> responseType) {
         String jsonResponse = resultActions.andReturn().getResponse().getContentAsString();
         return objectMapper.readValue(jsonResponse, responseType);
+    }
+
+    @SneakyThrows
+    protected void then_status_should_be(ResultActions resultActions, HttpStatus httpStatus) {
+        int actualStatus = resultActions.andReturn().getResponse().getStatus();
+        assertThat(actualStatus).isEqualTo(httpStatus.value());
     }
 }

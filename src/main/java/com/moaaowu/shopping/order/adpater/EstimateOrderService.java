@@ -1,5 +1,6 @@
 package com.moaaowu.shopping.order.adpater;
 
+import com.moaaowu.shopping.common.EntityNotFoundException;
 import com.moaaowu.shopping.product.Product;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +30,7 @@ public class EstimateOrderService {
         return products.stream()
                 .filter(p -> p.getId().equals(productId))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> new EntityNotFoundException("Product not found: " + productId));
     }
 
     public record Input(List<InputItem> items) {
