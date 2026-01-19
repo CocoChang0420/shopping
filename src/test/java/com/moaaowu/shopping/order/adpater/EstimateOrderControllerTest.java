@@ -105,4 +105,14 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         then_http_status_should_be(HttpStatus.OK);
         then_response_should_be(1600 + SHIPPING_FEE);
     }
+
+    @Test
+    void ok_when_after_discount_cost_over_1000_should_free_shipping() {
+        given_product(Product.create(1L, "Apple", 1200_00L)); // 1200 * 0.9 = 1080
+
+        when_execute(request(item(1L, 1)));
+
+        then_http_status_should_be(HttpStatus.OK);
+        then_response_should_be(1080);
+    }
 }

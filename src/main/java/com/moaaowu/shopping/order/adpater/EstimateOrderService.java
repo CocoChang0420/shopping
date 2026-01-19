@@ -26,15 +26,21 @@ public class EstimateOrderService {
                 .mapToLong(i -> getProduct(products, i.productId()).getPriceCent() * i.quantity())
                 .sum();
 
+        long discountedTotal = totalCent;
         if (totalCent >= 2000_00L) {
-            return totalCent * 8 / 10 + SHIPPING_FEE_CENT;
+            discountedTotal = totalCent * 8 / 10;
+            return discountedTotal + SHIPPING_FEE_CENT;
         }
 
         if (totalCent >= 1000_00L) {
-            return totalCent * 9 / 10 + SHIPPING_FEE_CENT;
+            discountedTotal = totalCent * 9 / 10;
         }
 
-        return totalCent + SHIPPING_FEE_CENT;
+        if (discountedTotal < 1000_00L) {
+            return discountedTotal + SHIPPING_FEE_CENT;
+        }
+
+        return discountedTotal;
     }
 
     private Product getProduct(List<Product> products, Long productId) {
