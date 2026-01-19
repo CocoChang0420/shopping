@@ -16,28 +16,18 @@ import javax.sql.DataSource;
 @Configuration
 public class QuerydslConfig {
 
-    /**
-     * 配置 SQL 模板（MySQL）
-     */
     @Bean
     public SQLTemplates sqlTemplates() {
         return MySQLTemplates.builder()
-                .printSchema()
                 .quote()
                 .build();
     }
 
-    /**
-     * 配置 QueryDSL 的連接提供者
-     */
     @Bean
     public SpringConnectionProvider connectionProvider(DataSource dataSource) {
         return new SpringConnectionProvider(dataSource);
     }
-
-    /**
-     * 配置 SQLQueryFactory（用於執行查詢）
-     */
+    
     @Bean
     public SQLQueryFactory queryFactory(DataSource dataSource, SQLTemplates sqlTemplates) {
         com.querydsl.sql.Configuration configuration = new com.querydsl.sql.Configuration(sqlTemplates);
