@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '4.0.1'
+    id 'org.springframework.boot' version '3.3.7'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -23,6 +23,10 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-jdbc'
 
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
     // Flyway for database migration
     implementation 'org.flywaydb:flyway-core'
     implementation 'org.flywaydb:flyway-mysql'
@@ -37,7 +41,8 @@ dependencies {
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-web'
-    testImplementation 'org.springframework.boot:spring-boot-webmvc-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     // H2 Database for testing
@@ -88,12 +93,12 @@ task generateQuerydsl(type: JavaExec) {
         file(querydslSrcDir).mkdirs()
 
         args = [
-            'com.mysql.cj.jdbc.Driver',                           // JDBC Driver
-            'jdbc:mysql://localhost:3306/shopping?useSSL=false',  // JDBC URL
-            'root',                                                // Username
-            'root',                                                // Password
-            'com.moaaowu.shopping.infrastructure.persistence',    // 目標套件
-            querydslSrcDir                                         // 輸出目錄
+                'com.mysql.cj.jdbc.Driver',                           // JDBC Driver
+                'jdbc:mysql://localhost:3306/shopping?useSSL=false',  // JDBC URL
+                'root',                                                // Username
+                'root',                                                // Password
+                'com.moaaowu.shopping.infrastructure.persistence',    // 目標套件
+                querydslSrcDir                                         // 輸出目錄
         ]
     }
 }
