@@ -24,11 +24,13 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
     @Test
     @SneakyThrows
     void ok() {
-        given_product(Product.create(1L, "Apple", 10_00L));
+        given_product(Product.create(1L, "Apple", 10_00L),
+                      Product.create(2L, "Banana", 20_00L));
 
-        when_execute(request(item(1L, 10)));
+        when_execute(request(item(1L, 10),
+                             item(2L, 5)));
 
-        then_response_should_be(100);
+        then_response_should_be(200);
     }
 
     private void given_product(Product... products) {
