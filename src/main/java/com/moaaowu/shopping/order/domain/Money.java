@@ -13,4 +13,7 @@ public record Money(long cent) {
         return cent / 100;
     }
 
+    public long multiply(int factor) {
+        return cent * factor;
+    }
 }

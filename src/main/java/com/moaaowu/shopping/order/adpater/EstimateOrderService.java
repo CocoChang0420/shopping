@@ -23,7 +23,7 @@ public class EstimateOrderService {
         List<Product> products = productRepository.findByIds(productIds);
 
         long totalCent = input.items().stream()
-                .mapToLong(i -> getProduct(products, i.productId()).getPrice().cent() * i.quantity())
+                .mapToLong(i -> getProduct(products, i.productId()).getPrice().multiply(i.quantity()))
                 .sum();
 
         long discountedTotal = totalCent;
