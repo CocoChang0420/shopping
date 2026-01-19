@@ -36,18 +36,18 @@ public class EstimateOrderService {
 
         Money totalCent = orderDraft.calculateTotal();
 
-        long discountedTotal = totalCent.cent();
+        Money discountedTotal = totalCent;
         if (totalCent.cent() >= 2000_00L) {
-            discountedTotal = totalCent.cent() * 8 / 10;
+            discountedTotal = totalCent.applyPercentage(80);
         } else if (totalCent.cent() >= 1000_00L) {
-            discountedTotal = totalCent.cent() * 9 / 10;
+            discountedTotal = totalCent.applyPercentage(90);
         }
 
-        if (discountedTotal < 1000_00L) {
-            return discountedTotal + SHIPPING_FEE_CENT;
+        if (discountedTotal.cent() < 1000_00L) {
+            return discountedTotal.add(Money.ofCent(SHIPPING_FEE_CENT)).cent();
         }
 
-        return discountedTotal;
+        return discountedTotal.cent();
     }
 
     private Product getProduct(List<Product> products, Long productId) {
