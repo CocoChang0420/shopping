@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.order.domain;
+package com.moaaowu.shopping.common.domain;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,7 +1,6 @@
 package com.moaaowu.shopping.order.domain.discount;
 
-import com.moaaowu.shopping.order.domain.Money;
-import org.springframework.stereotype.Component;
+import com.moaaowu.shopping.common.domain.Money;
 
 @Component
 public class Over1000DiscountStrategy implements DiscountStrategy {

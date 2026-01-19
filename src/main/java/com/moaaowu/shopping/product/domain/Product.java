@@ -1,6 +1,6 @@
 package com.moaaowu.shopping.product.domain;
 
-import com.moaaowu.shopping.order.domain.Money;
+import com.moaaowu.shopping.common.domain.Money;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;

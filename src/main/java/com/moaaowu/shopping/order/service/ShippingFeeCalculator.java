@@ -1,6 +1,6 @@
 package com.moaaowu.shopping.order.service;
 
-import com.moaaowu.shopping.order.domain.Money;
+import com.moaaowu.shopping.common.domain.Money;
 import com.moaaowu.shopping.order.domain.ShoppingCart;
 import org.springframework.stereotype.Service;
 

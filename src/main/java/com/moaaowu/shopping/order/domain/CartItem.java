@@ -1,5 +1,6 @@
 package com.moaaowu.shopping.order.domain;
 
+import com.moaaowu.shopping.common.domain.Money;
 import lombok.Getter;
 
 @Getter
