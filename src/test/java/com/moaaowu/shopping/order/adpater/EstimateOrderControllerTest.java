@@ -1,7 +1,6 @@
 package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.ShoppingApplicationTestBase;
-import com.moaaowu.shopping.order.service.EstimateOrderService;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
 import com.moaaowu.shopping.product.domain.Product;
 import lombok.SneakyThrows;
@@ -19,7 +18,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
 
-    private final long SHIPPING_FEE = EstimateOrderService.SHIPPING_FEE_CENT / 100L;
+    private final long SHIPPING_FEE = 80L;
     @Autowired
     private ProductRepository productRepository;
     private ResultActions resultActions;
