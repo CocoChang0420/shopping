@@ -1,6 +1,9 @@
 package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.common.EntityNotFoundException;
+import com.moaaowu.shopping.order.domain.Money;
+import com.moaaowu.shopping.order.domain.OrderDraft;
+import com.moaaowu.shopping.order.domain.OrderItem;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
 import com.moaaowu.shopping.product.domain.Product;
 import lombok.RequiredArgsConstructor;
@@ -22,18 +25,25 @@ public class EstimateOrderService {
 
         List<Product> products = productRepository.findByIds(productIds);
 
-        long totalCent = input.items().stream()
-                .mapToLong(i -> getProduct(products, i.productId()).getPrice().multiply(i.quantity()))
-                .sum();
+        List<OrderItem> orderItems = input.items().stream()
+                .map(item -> {
+                    Product product = getProduct(products, item.productId);
+                    return OrderItem.create(product.getPrice(), item.quantity);
+                })
+                .toList();
 
-        long discountedTotal = totalCent;
-        if (totalCent >= 2000_00L) {
-            discountedTotal = totalCent * 8 / 10;
+        OrderDraft orderDraft = OrderDraft.create(orderItems);
+
+        Money totalCent = orderDraft.calculateTotal();
+
+        long discountedTotal = totalCent.cent();
+        if (totalCent.cent() >= 2000_00L) {
+            discountedTotal = totalCent.cent() * 8 / 10;
             return discountedTotal + SHIPPING_FEE_CENT;
         }
 
-        if (totalCent >= 1000_00L) {
-            discountedTotal = totalCent * 9 / 10;
+        if (totalCent.cent() >= 1000_00L) {
+            discountedTotal = totalCent.cent() * 9 / 10;
         }
 
         if (discountedTotal < 1000_00L) {
