@@ -29,11 +29,11 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         given_product(Product.create(1L, "Apple", 10_00L),
                       Product.create(2L, "Banana", 20_00L));
 
-        when_execute(request(item(1L, 10),
-                             item(2L, 5)));
+        when_execute(request(item(1L, 1),
+                             item(2L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(200 + SHIPPING_FEE);
+        then_response_should_be(30 + SHIPPING_FEE);
     }
 
     private void given_product(Product... products) {
@@ -114,5 +114,15 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
 
         then_http_status_should_be(HttpStatus.OK);
         then_response_should_be(1080);
+    }
+
+    @Test
+    void ok_when_quantity_over_3_should_free_shipping() {
+        given_product(Product.create(1L, "Apple", 100_00L));
+
+        when_execute(request(item(1L, 3)));
+
+        then_http_status_should_be(HttpStatus.OK);
+        then_response_should_be(300);
     }
 }

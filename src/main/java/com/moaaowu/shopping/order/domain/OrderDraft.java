@@ -23,4 +23,8 @@ public class OrderDraft {
                 .map(OrderItem::subTotal)
                 .reduce(Money.zero(), Money::add);
     }
+
+    public int getItemCount() {
+        return this.items.stream().mapToInt(OrderItem::getQuantity).sum();
+    }
 }

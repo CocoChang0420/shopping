@@ -1,5 +1,8 @@
 package com.moaaowu.shopping.order.domain;
 
+import lombok.Getter;
+
+@Getter
 public class OrderItem {
     private final Money price;
     private final int quantity;
