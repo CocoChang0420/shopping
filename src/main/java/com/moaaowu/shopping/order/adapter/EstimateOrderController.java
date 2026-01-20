@@ -20,10 +20,10 @@ public class EstimateOrderController {
         OrderEstimate estimate = estimateOrderService.execute(request.toCommand());
 
         return new Response(
-                estimate.getSubTotal().getDollars(),
-                estimate.getShippingFee().getDollars(),
-                estimate.getDiscount().getDollars(),
-                estimate.getTotalCost().getDollars()
+                estimate.subTotal().getDollars(),
+                estimate.shippingFee().getDollars(),
+                estimate.discount().getDollars(),
+                estimate.totalCost().getDollars()
         );
     }
 

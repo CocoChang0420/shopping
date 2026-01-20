@@ -2,6 +2,7 @@ package com.moaaowu.shopping.order.application;
 
 import com.moaaowu.shopping.common.exception.EntityNotFoundException;
 import com.moaaowu.shopping.order.domain.model.CartItem;
+import com.moaaowu.shopping.order.domain.model.OrderPrice;
 import com.moaaowu.shopping.order.domain.model.ShoppingCart;
 import com.moaaowu.shopping.order.domain.service.OrderPriceService;
 import com.moaaowu.shopping.product.domain.Product;
@@ -25,7 +26,12 @@ public class EstimateOrderService {
 
         ShoppingCart shoppingCart = buildShoppingCart(estimateOrderCommand, products);
 
-        return orderPriceService.calculate(shoppingCart);
+        OrderPrice orderPrice = orderPriceService.calculate(shoppingCart);
+
+        return new OrderEstimate(orderPrice.subTotal(),
+                                 orderPrice.shippingFee(),
+                                 orderPrice.getDiscount(),
+                                 orderPrice.getGrandTotal());
     }
 
     private Map<Long, Product> getProducts(List<Long> productIds) {
@@ -52,11 +58,4 @@ public class EstimateOrderService {
         }
         return product;
     }
-
-    private OrderEstimate calculateOrderEstimate(ShoppingCart shoppingCart) {
-
-        return orderPriceService.calculate(shoppingCart);
-    }
-
-
 }
