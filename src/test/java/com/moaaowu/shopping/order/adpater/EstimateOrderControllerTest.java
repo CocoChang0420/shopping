@@ -128,4 +128,11 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         then_http_status_should_be(HttpStatus.OK);
         then_response_should_be(300, 0, 0, 300);
     }
+
+    @Test
+    void fail_when_no_item() {
+        when_execute(request());
+
+        then_http_status_should_be(HttpStatus.BAD_REQUEST);
+    }
 }

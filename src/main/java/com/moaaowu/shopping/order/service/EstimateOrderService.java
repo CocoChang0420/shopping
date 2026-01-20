@@ -22,15 +22,15 @@ public class EstimateOrderService {
     private final DiscountCalculator discountCalculator;
     private final ShippingFeeCalculator shippingFeeCalculator;
 
-    public OrderEstimate execute(Input input) {
-        Map<Long, Product> products = getProducts(input.getProductIds());
+    public OrderEstimate execute(EstimateOrderCommand estimateOrderCommand) {
+        Map<Long, Product> products = getProducts(estimateOrderCommand.getProductIds());
 
-        ShoppingCart shoppingCart = buildShoppingCart(input, products);
+        ShoppingCart shoppingCart = buildShoppingCart(estimateOrderCommand, products);
 
         Money subTotal = shoppingCart.total();
         Money discountedTotal = discountCalculator.calculate(shoppingCart);
         Money shippingFee = shippingFeeCalculator.calculate(discountedTotal, shoppingCart);
-        
+
         return OrderEstimate.calculate(subTotal, shippingFee, discountedTotal);
     }
 
@@ -40,8 +40,8 @@ public class EstimateOrderService {
                 .collect(Collectors.toMap(Product::getId, Function.identity()));
     }
 
-    private ShoppingCart buildShoppingCart(Input input, Map<Long, Product> products) {
-        List<CartItem> cartItems = input.items().stream()
+    private ShoppingCart buildShoppingCart(EstimateOrderCommand estimateOrderCommand, Map<Long, Product> products) {
+        List<CartItem> cartItems = estimateOrderCommand.items().stream()
                 .map(item -> {
                     Product product = requireProduct(products, item.productId());
                     return CartItem.create(product.getPrice(), item.quantity());
@@ -59,17 +59,22 @@ public class EstimateOrderService {
         return product;
     }
 
-    public record Input(List<InputItem> items) {
+    public record EstimateOrderCommand(List<OrderLineItem> items) {
         private List<Long> getProductIds() {
             return this.items()
                     .stream()
-                    .map(InputItem::productId)
+                    .map(OrderLineItem::productId)
                     .distinct()
                     .toList();
         }
     }
 
-    public record InputItem(Long productId, Integer quantity) {
+    public record OrderLineItem(Long productId, Integer quantity) {
+        public OrderLineItem {
+            if (productId == null || quantity <= 0) {
+                throw new IllegalArgumentException("Invalid order line item: productId=" + productId + ", quantity=" + quantity);
+            }
+        }
     }
 
 }
