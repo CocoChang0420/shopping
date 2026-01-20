@@ -21,15 +21,16 @@ public class EstimateOrderService {
     private final DiscountCalculator discountCalculator;
     private final ShippingFeeCalculator shippingFeeCalculator;
 
-    public Money execute(Input input) {
+    public OrderEstimate execute(Input input) {
         Map<Long, Product> products = getProducts(input.getProductIds());
 
         ShoppingCart shoppingCart = buildShoppingCart(input, products);
 
+        Money subTotal = shoppingCart.total();
         Money discountedTotal = discountCalculator.calculate(shoppingCart);
         Money shippingFee = shippingFeeCalculator.calculate(discountedTotal, shoppingCart);
-
-        return discountedTotal.add(shippingFee);
+        Money totalCost = discountedTotal.add(shippingFee);
+        return new OrderEstimate(subTotal, shippingFee, subTotal.subtract(discountedTotal), totalCost);
     }
 
     private Map<Long, Product> getProducts(List<Long> productIds) {
@@ -55,6 +56,14 @@ public class EstimateOrderService {
             throw new EntityNotFoundException("Product not found: " + productId);
         }
         return product;
+    }
+
+    public record OrderEstimate(
+            Money subTotal,
+            Money shippingFee,
+            Money discount,
+            Money totalCost
+    ) {
     }
 
     public record Input(List<InputItem> items) {

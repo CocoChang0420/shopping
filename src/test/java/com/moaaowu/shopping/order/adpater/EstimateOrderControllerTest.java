@@ -33,7 +33,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
                              item(2L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(30 + SHIPPING_FEE);
+        then_response_should_be(30, SHIPPING_FEE, 0, 30 + SHIPPING_FEE);
     }
 
     private void given_product(Product... products) {
@@ -63,9 +63,9 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         then_status_should_be(resultActions, httpStatus);
     }
 
-    private void then_response_should_be(long totalCost) {
+    private void then_response_should_be(long subTotal, long shippingFee, long discount, long totalCost) {
         Response actualResponse = parseResponse(resultActions, Response.class);
-        Response expected = new Response(totalCost);
+        Response expected = new Response(subTotal, shippingFee, discount, totalCost);
         assertThat(actualResponse).isEqualTo(expected);
     }
 
@@ -83,7 +83,10 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(900 + SHIPPING_FEE);
+        then_response_should_be(1000,
+                                SHIPPING_FEE,
+                                100,
+                                900 + SHIPPING_FEE);
     }
 
     @Test
@@ -93,7 +96,7 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(900 + SHIPPING_FEE);
+        then_response_should_be(1001, SHIPPING_FEE, 100, 900 + SHIPPING_FEE);
     }
 
     @Test
@@ -103,17 +106,17 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(1600);
+        then_response_should_be(2000, 0, 400, 1600);
     }
 
     @Test
     void ok_when_after_discount_cost_over_1000_should_free_shipping() {
-        given_product(Product.create(1L, "Apple", 1200_00L)); // 1200 * 0.9 = 1080
+        given_product(Product.create(1L, "Apple", 1200_00L));
 
         when_execute(request(item(1L, 1)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(1080);
+        then_response_should_be(1200, 0, 120, 1080);
     }
 
     @Test
@@ -123,6 +126,6 @@ class EstimateOrderControllerTest extends ShoppingApplicationTestBase {
         when_execute(request(item(1L, 3)));
 
         then_http_status_should_be(HttpStatus.OK);
-        then_response_should_be(300);
+        then_response_should_be(300, 0, 0, 300);
     }
 }
