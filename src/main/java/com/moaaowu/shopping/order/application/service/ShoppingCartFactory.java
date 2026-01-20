@@ -1,37 +1,28 @@
-package com.moaaowu.shopping.order.application;
+package com.moaaowu.shopping.order.application.service;
 
 import com.moaaowu.shopping.common.exception.EntityNotFoundException;
 import com.moaaowu.shopping.order.domain.model.CartItem;
-import com.moaaowu.shopping.order.domain.model.OrderPrice;
 import com.moaaowu.shopping.order.domain.model.ShoppingCart;
-import com.moaaowu.shopping.order.domain.service.OrderPriceService;
 import com.moaaowu.shopping.product.domain.Product;
 import com.moaaowu.shopping.product.domain.ProductRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-@Service
+@Component
 @RequiredArgsConstructor
-public class EstimateOrderService {
+public class ShoppingCartFactory {
     private final ProductRepository productRepository;
-    private final OrderPriceService orderPriceService;
 
-    public OrderEstimate execute(EstimateOrderCommand estimateOrderCommand) {
+
+    public ShoppingCart createFrom(EstimateOrderCommand estimateOrderCommand) {
         Map<Long, Product> products = getProducts(estimateOrderCommand.getProductIds());
 
-        ShoppingCart shoppingCart = buildShoppingCart(estimateOrderCommand, products);
-
-        OrderPrice orderPrice = orderPriceService.calculate(shoppingCart);
-
-        return new OrderEstimate(orderPrice.subTotal(),
-                                 orderPrice.shippingFee(),
-                                 orderPrice.getDiscount(),
-                                 orderPrice.getGrandTotal());
+        return buildShoppingCart(estimateOrderCommand, products);
     }
 
     private Map<Long, Product> getProducts(List<Long> productIds) {
@@ -39,6 +30,7 @@ public class EstimateOrderService {
                 .stream()
                 .collect(Collectors.toMap(Product::getId, Function.identity()));
     }
+
 
     private ShoppingCart buildShoppingCart(EstimateOrderCommand estimateOrderCommand, Map<Long, Product> products) {
         List<CartItem> cartItems = estimateOrderCommand.items().stream()
@@ -58,4 +50,5 @@ public class EstimateOrderService {
         }
         return product;
     }
+
 }

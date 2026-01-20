@@ -1,8 +1,8 @@
 package com.moaaowu.shopping.order.adapter;
 
-import com.moaaowu.shopping.order.application.EstimateOrderCommand;
-import com.moaaowu.shopping.order.application.EstimateOrderService;
-import com.moaaowu.shopping.order.application.OrderEstimate;
+import com.moaaowu.shopping.order.application.dto.OrderEstimate;
+import com.moaaowu.shopping.order.application.service.EstimateOrderCommand;
+import com.moaaowu.shopping.order.application.service.EstimateOrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;

@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.order.application;
+package com.moaaowu.shopping.order.application.dto;
 
 import com.moaaowu.shopping.common.domain.Money;
 
