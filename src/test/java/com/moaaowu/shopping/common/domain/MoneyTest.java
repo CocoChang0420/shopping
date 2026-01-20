@@ -17,4 +17,18 @@ class MoneyTest {
     void should_throw_exception_when_cent_is_negative() {
         assertThrows(IllegalArgumentException.class, () -> Money.ofCent(-1));
     }
+
+    @Test
+    void subtract_should_throw_when_result_negative() {
+        Money money = Money.ofCent(100);
+        assertThrows(IllegalArgumentException.class, () -> money.subtract(Money.ofCent(200)));
+    }
+
+    @Test
+    void applyPercentage_should_handle_rounding() {
+        Money money = Money.ofCent(999);
+        Money result = money.applyPercentage(90);
+        assertThat(result.cent()).isEqualTo(899);
+    }
+
 }

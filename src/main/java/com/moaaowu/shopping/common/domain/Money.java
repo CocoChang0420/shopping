@@ -26,9 +26,14 @@ public record Money(long cent) {
     }
 
     public Money subtract(Money discountedTotal) {
-        return new Money(this.cent - discountedTotal.cent);
+        long cent = this.cent - discountedTotal.cent;
+        if (cent < 0) {
+            throw new IllegalArgumentException("Result must be positive");
+        }
+
+        return new Money(cent);
     }
-    
+
     public Money applyPercentage(int percent) {
         if (percent < 0 || percent > 100) {
             throw new IllegalArgumentException("percent must be between 0 and 100");
