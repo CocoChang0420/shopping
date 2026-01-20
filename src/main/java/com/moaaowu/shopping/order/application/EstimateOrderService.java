@@ -1,11 +1,11 @@
-package com.moaaowu.shopping.order.service;
+package com.moaaowu.shopping.order.application;
 
-import com.moaaowu.shopping.common.EntityNotFoundException;
-import com.moaaowu.shopping.order.domain.CartItem;
-import com.moaaowu.shopping.order.domain.ShoppingCart;
-import com.moaaowu.shopping.order.domain.estimate.OrderEstimate;
-import com.moaaowu.shopping.product.adapter.ProductRepository;
+import com.moaaowu.shopping.common.exception.EntityNotFoundException;
+import com.moaaowu.shopping.order.domain.model.CartItem;
+import com.moaaowu.shopping.order.domain.model.ShoppingCart;
+import com.moaaowu.shopping.order.domain.service.OrderPriceService;
 import com.moaaowu.shopping.product.domain.Product;
+import com.moaaowu.shopping.product.domain.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

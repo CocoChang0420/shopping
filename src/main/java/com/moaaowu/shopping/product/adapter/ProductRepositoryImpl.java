@@ -3,6 +3,7 @@ package com.moaaowu.shopping.product.adapter;
 import com.moaaowu.shopping.infrastructure.querydsl.ProductTable;
 import com.moaaowu.shopping.infrastructure.querydsl.QProduct;
 import com.moaaowu.shopping.product.domain.Product;
+import com.moaaowu.shopping.product.domain.ProductRepository;
 import com.querydsl.sql.SQLQueryFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

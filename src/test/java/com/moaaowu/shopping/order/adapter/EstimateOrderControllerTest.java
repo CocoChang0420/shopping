@@ -1,8 +1,8 @@
-package com.moaaowu.shopping.order.adpater;
+package com.moaaowu.shopping.order.adapter;
 
 import com.moaaowu.shopping.ShoppingApplicationTestBase;
-import com.moaaowu.shopping.product.adapter.ProductRepository;
 import com.moaaowu.shopping.product.domain.Product;
+import com.moaaowu.shopping.product.domain.ProductRepository;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +12,7 @@ import org.springframework.test.web.servlet.ResultActions;
 
 import java.util.List;
 
-import static com.moaaowu.shopping.order.adpater.EstimateOrderController.*;
+import static com.moaaowu.shopping.order.adapter.EstimateOrderController.*;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 

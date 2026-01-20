@@ -1,12 +1,10 @@
-package com.moaaowu.shopping.order.service;
+package com.moaaowu.shopping.order.domain.service;
 
 import com.moaaowu.shopping.common.domain.Money;
-import com.moaaowu.shopping.order.domain.ShoppingCart;
-import com.moaaowu.shopping.order.domain.estimate.OrderEstimate;
+import com.moaaowu.shopping.order.application.OrderEstimate;
+import com.moaaowu.shopping.order.domain.model.ShoppingCart;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
 
-@Service
 @RequiredArgsConstructor
 public class OrderPriceService {
     private final DiscountCalculator discountCalculator;

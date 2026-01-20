@@ -3,7 +3,7 @@ package com.moaaowu.shopping;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.moaaowu.shopping.common.ApiResponse;
-import com.moaaowu.shopping.common.IdGenerator;
+import com.moaaowu.shopping.common.domain.idgenerator.IdGenerator;
 import lombok.SneakyThrows;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;

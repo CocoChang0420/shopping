@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.order.domain.estimate;
+package com.moaaowu.shopping.order.application;
 
 import com.moaaowu.shopping.common.domain.Money;
 import lombok.Getter;

@@ -1,9 +1,8 @@
-package com.moaaowu.shopping.order.domain;
+package com.moaaowu.shopping.order.domain.model;
 
 import com.moaaowu.shopping.common.domain.Money;
 
 import java.util.List;
-
 
 public class ShoppingCart {
     private final List<CartItem> items;

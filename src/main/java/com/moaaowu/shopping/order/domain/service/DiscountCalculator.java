@@ -1,14 +1,12 @@
-package com.moaaowu.shopping.order.service;
+package com.moaaowu.shopping.order.domain.service;
 
 import com.moaaowu.shopping.common.domain.Money;
-import com.moaaowu.shopping.order.domain.ShoppingCart;
 import com.moaaowu.shopping.order.domain.discount.DiscountStrategy;
-import org.springframework.stereotype.Service;
+import com.moaaowu.shopping.order.domain.model.ShoppingCart;
 
 import java.util.Comparator;
 import java.util.List;
 
-@Service
 public class DiscountCalculator {
     private final List<DiscountStrategy> strategies;
 

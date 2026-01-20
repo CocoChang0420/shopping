@@ -1,4 +1,4 @@
-package com.moaaowu.shopping.order.service;
+package com.moaaowu.shopping.order.application;
 
 import java.util.List;
 

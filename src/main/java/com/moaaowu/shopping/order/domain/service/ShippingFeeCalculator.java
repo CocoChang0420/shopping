@@ -1,10 +1,8 @@
-package com.moaaowu.shopping.order.service;
+package com.moaaowu.shopping.order.domain.service;
 
 import com.moaaowu.shopping.common.domain.Money;
-import com.moaaowu.shopping.order.domain.ShoppingCart;
-import org.springframework.stereotype.Service;
+import com.moaaowu.shopping.order.domain.model.ShoppingCart;
 
-@Service
 public class ShippingFeeCalculator {
     private static final long SHIPPING_FEE_CENT = 80_00L;
     private static final Money FREE_SHIPPING_THRESHOLD = Money.ofCent(1000_00L);

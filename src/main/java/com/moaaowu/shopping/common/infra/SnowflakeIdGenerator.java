@@ -1,7 +1,8 @@
-package com.moaaowu.shopping.common;
+package com.moaaowu.shopping.common.infra;
 
 import cn.hutool.core.lang.Snowflake;
 import cn.hutool.core.util.IdUtil;
+import com.moaaowu.shopping.common.domain.idgenerator.IdGenerator;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 

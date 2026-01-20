@@ -1,5 +1,6 @@
-package com.moaaowu.shopping.common;
+package com.moaaowu.shopping.common.exception;
 
+import com.moaaowu.shopping.common.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
