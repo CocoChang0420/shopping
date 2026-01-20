@@ -1,7 +1,6 @@
 package com.moaaowu.shopping.order.service;
 
 import com.moaaowu.shopping.common.EntityNotFoundException;
-import com.moaaowu.shopping.common.domain.Money;
 import com.moaaowu.shopping.order.domain.CartItem;
 import com.moaaowu.shopping.order.domain.ShoppingCart;
 import com.moaaowu.shopping.order.domain.estimate.OrderEstimate;
@@ -19,19 +18,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class EstimateOrderService {
     private final ProductRepository productRepository;
-    private final DiscountCalculator discountCalculator;
-    private final ShippingFeeCalculator shippingFeeCalculator;
+    private final OrderPriceService orderPriceService;
 
     public OrderEstimate execute(EstimateOrderCommand estimateOrderCommand) {
         Map<Long, Product> products = getProducts(estimateOrderCommand.getProductIds());
 
         ShoppingCart shoppingCart = buildShoppingCart(estimateOrderCommand, products);
 
-        Money subTotal = shoppingCart.total();
-        Money discountedTotal = discountCalculator.calculate(shoppingCart);
-        Money shippingFee = shippingFeeCalculator.calculate(discountedTotal, shoppingCart);
-
-        return OrderEstimate.calculate(subTotal, shippingFee, discountedTotal);
+        return orderPriceService.calculate(shoppingCart);
     }
 
     private Map<Long, Product> getProducts(List<Long> productIds) {
@@ -57,6 +51,11 @@ public class EstimateOrderService {
             throw new EntityNotFoundException("Product not found: " + productId);
         }
         return product;
+    }
+
+    private OrderEstimate calculateOrderEstimate(ShoppingCart shoppingCart) {
+
+        return orderPriceService.calculate(shoppingCart);
     }
 
 
