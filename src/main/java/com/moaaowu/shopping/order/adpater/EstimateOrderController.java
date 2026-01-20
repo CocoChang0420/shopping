@@ -1,5 +1,6 @@
 package com.moaaowu.shopping.order.adpater;
 
+import com.moaaowu.shopping.order.domain.estimate.OrderEstimate;
 import com.moaaowu.shopping.order.service.EstimateOrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,12 +16,13 @@ public class EstimateOrderController {
 
     @PostMapping("/orders/estimate")
     public Response estimateOrderCost(@RequestBody Request request) {
-        EstimateOrderService.OrderEstimate estimate = estimateOrderService.execute(request.toInput());
+        OrderEstimate estimate = estimateOrderService.execute(request.toInput());
+
         return new Response(
-                estimate.subTotal().getDollars(),
-                estimate.shippingFee().getDollars(),
-                estimate.discount().getDollars(),
-                estimate.totalCost().getDollars()
+                estimate.getSubTotal().getDollars(),
+                estimate.getShippingFee().getDollars(),
+                estimate.getDiscount().getDollars(),
+                estimate.getTotalCost().getDollars()
         );
     }
 

@@ -4,6 +4,7 @@ import com.moaaowu.shopping.common.EntityNotFoundException;
 import com.moaaowu.shopping.common.domain.Money;
 import com.moaaowu.shopping.order.domain.CartItem;
 import com.moaaowu.shopping.order.domain.ShoppingCart;
+import com.moaaowu.shopping.order.domain.estimate.OrderEstimate;
 import com.moaaowu.shopping.product.adapter.ProductRepository;
 import com.moaaowu.shopping.product.domain.Product;
 import lombok.RequiredArgsConstructor;
@@ -29,8 +30,8 @@ public class EstimateOrderService {
         Money subTotal = shoppingCart.total();
         Money discountedTotal = discountCalculator.calculate(shoppingCart);
         Money shippingFee = shippingFeeCalculator.calculate(discountedTotal, shoppingCart);
-        Money totalCost = discountedTotal.add(shippingFee);
-        return new OrderEstimate(subTotal, shippingFee, subTotal.subtract(discountedTotal), totalCost);
+        
+        return OrderEstimate.calculate(subTotal, shippingFee, discountedTotal);
     }
 
     private Map<Long, Product> getProducts(List<Long> productIds) {
@@ -56,14 +57,6 @@ public class EstimateOrderService {
             throw new EntityNotFoundException("Product not found: " + productId);
         }
         return product;
-    }
-
-    public record OrderEstimate(
-            Money subTotal,
-            Money shippingFee,
-            Money discount,
-            Money totalCost
-    ) {
     }
 
     public record Input(List<InputItem> items) {
