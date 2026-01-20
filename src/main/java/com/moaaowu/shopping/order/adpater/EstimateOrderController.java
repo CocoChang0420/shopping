@@ -37,11 +37,6 @@ public class EstimateOrderController {
     }
 
     public record Item(Long productId, Integer quantity) {
-        public Item {
-            if (productId == null || quantity <= 0) {
-                throw new IllegalArgumentException("Invalid order line item: productId=" + productId + ", quantity=" + quantity);
-            }
-        }
     }
 
     public record Response(long subTotal, long shippingFee, long discount, long totalCost) {
