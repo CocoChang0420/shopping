@@ -1,6 +1,7 @@
 package com.moaaowu.shopping.order.adpater;
 
 import com.moaaowu.shopping.order.domain.estimate.OrderEstimate;
+import com.moaaowu.shopping.order.service.EstimateOrderCommand;
 import com.moaaowu.shopping.order.service.EstimateOrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,10 +28,10 @@ public class EstimateOrderController {
     }
 
     public record Request(List<Item> items) {
-        public EstimateOrderService.EstimateOrderCommand toCommand() {
-            return new EstimateOrderService.EstimateOrderCommand(
+        public EstimateOrderCommand toCommand() {
+            return new EstimateOrderCommand(
                     items().stream()
-                            .map(i -> new EstimateOrderService.OrderLineItem(i.productId(), i.quantity()))
+                            .map(i -> new EstimateOrderCommand.OrderLineItem(i.productId(), i.quantity()))
                             .toList()
             );
         }

@@ -59,22 +59,5 @@ public class EstimateOrderService {
         return product;
     }
 
-    public record EstimateOrderCommand(List<OrderLineItem> items) {
-        private List<Long> getProductIds() {
-            return this.items()
-                    .stream()
-                    .map(OrderLineItem::productId)
-                    .distinct()
-                    .toList();
-        }
-    }
-
-    public record OrderLineItem(Long productId, Integer quantity) {
-        public OrderLineItem {
-            if (productId == null || quantity <= 0) {
-                throw new IllegalArgumentException("Invalid order line item: productId=" + productId + ", quantity=" + quantity);
-            }
-        }
-    }
 
 }
